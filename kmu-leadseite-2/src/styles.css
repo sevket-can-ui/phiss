@@ -1,0 +1,466 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #090b10;
+  --panel: #111722;
+  --panel2: #151d2b;
+  --text: #f5f7fb;
+  --muted: #a7b0c0;
+  --line: rgba(255,255,255,0.12);
+  --accent: #f59e0b;
+  --accent2: #f97316;
+  --good: #22c55e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.20), transparent 30%),
+    radial-gradient(circle at 85% 10%, rgba(249, 115, 22, 0.16), transparent 28%),
+    var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 7vw;
+  background: rgba(9, 11, 16, 0.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.brandIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #0b0b0b;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.navLinks a:hover {
+  color: var(--text);
+}
+
+.navCta {
+  color: var(--text) !important;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.hero {
+  min-height: 82vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  padding: 80px 7vw 60px;
+}
+
+.badge, .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fed7aa;
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow.light {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.16);
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(44px, 6vw, 78px);
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+  margin: 24px 0;
+  max-width: 920px;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  margin-bottom: 18px;
+}
+
+h3 {
+  letter-spacing: -0.03em;
+}
+
+.heroText, .sectionHeader p, .split p, .contact p {
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.65;
+  max-width: 780px;
+}
+
+.heroActions, .contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.primaryBtn, .secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 14px;
+  font-weight: 800;
+  padding: 15px 20px;
+  transition: transform 0.2s ease, border 0.2s ease, background 0.2s ease;
+}
+
+.primaryBtn {
+  color: #111;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+.secondaryBtn {
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04);
+}
+
+.primaryBtn:hover, .secondaryBtn:hover {
+  transform: translateY(-2px);
+}
+
+.full {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.trustRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  color: var(--muted);
+}
+
+.trustRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.trustRow svg {
+  color: var(--good);
+}
+
+.heroCard {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 34px;
+  box-shadow: 0 30px 100px rgba(0,0,0,0.35);
+}
+
+.heroCard h3 {
+  font-size: 26px;
+  margin-bottom: 22px;
+}
+
+.heroCard ul, .priceCard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.heroCard li, .priceCard li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  color: #e7edf7;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.heroCard li:last-child, .priceCard li:last-child {
+  border-bottom: 0;
+}
+
+.heroCard svg, .priceCard svg {
+  flex: 0 0 auto;
+  color: var(--good);
+  margin-top: 2px;
+}
+
+.section {
+  padding: 80px 7vw;
+}
+
+.sectionHeader {
+  max-width: 880px;
+  margin-bottom: 36px;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.riskCard, .stepCard, .priceCard {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.riskIcon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #111;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  margin-bottom: 18px;
+}
+
+.riskCard p, .stepCard p, .priceCard li {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 46px;
+  align-items: start;
+}
+
+.featureList {
+  display: grid;
+  gap: 16px;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+}
+
+.feature > svg {
+  color: var(--accent);
+}
+
+.feature p {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stepNumber {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #111;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.priceCard {
+  position: relative;
+}
+
+.priceCard.highlighted {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 25px 90px rgba(245, 158, 11, 0.12);
+}
+
+.priceTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.priceTop span {
+  color: #fed7aa;
+  background: rgba(249, 115, 22, 0.13);
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.price {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  margin: 12px 0 18px;
+}
+
+.darkBox {
+  margin: 60px 7vw;
+  padding: 50px;
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(245,158,11,0.18), rgba(249,115,22,0.08)),
+    rgba(255,255,255,0.045);
+  border: 1px solid var(--line);
+}
+
+.industries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.industries span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 13px;
+  color: #e8edf7;
+}
+
+.contact {
+  padding-top: 50px;
+}
+
+.contactBox {
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  padding: 52px;
+}
+
+.contactBox p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contactActions {
+  justify-content: center;
+}
+
+.smallNote {
+  width: 100%;
+  font-size: 14px !important;
+  color: var(--muted);
+}
+
+footer {
+  padding: 30px 7vw 45px;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 950px) {
+  .nav {
+    padding: 14px 5vw;
+  }
+
+  .navLinks a:not(.navCta) {
+    display: none;
+  }
+
+  .hero, .split {
+    grid-template-columns: 1fr;
+  }
+
+  .grid4, .steps, .pricing {
+    grid-template-columns: 1fr;
+  }
+
+  .section, .hero {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .darkBox {
+    margin-left: 5vw;
+    margin-right: 5vw;
+    padding: 32px;
+  }
+
+  .contactBox {
+    padding: 34px 22px;
+  }
+}
